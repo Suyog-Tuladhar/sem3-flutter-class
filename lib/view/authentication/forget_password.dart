@@ -67,7 +67,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         final success = await vm.forgetPassword(
                           emailController.text,
                         );
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         if (success) {
                           Fluttertoast.showToast(
                             msg: "Reset link sent to ${emailController.text}",

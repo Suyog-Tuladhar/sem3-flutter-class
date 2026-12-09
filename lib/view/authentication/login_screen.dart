@@ -1,3 +1,4 @@
+import 'package:ai39b/view/authentication/forget_password.dart';
 import 'package:ai39b/view/authentication/registration_screen.dart';
 import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
@@ -82,12 +83,22 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.all(8.0),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Text("Forgot Password?", style: TextStyle(color: Colors.grey)),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ForgetPasswordScreen(),
+                        ),
+                      );
+                    },
+                    child: const Text("Forgot Password?", style: TextStyle(color: Colors.grey)),
+                  ),
                 ],
               ),
             ),

@@ -164,7 +164,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             emailController.text,
                             passwordController.text,
                           );
-                          if (!mounted) return;
+                          if (!context.mounted) return;
                           if (success) {
                             final model = UserModel(
                               id: vm.userId ?? "",
@@ -177,7 +177,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               vm.userId ?? "",
                               model,
                             );
-                            if (!mounted) return;
+                            if (!context.mounted) return;
                             if (response) {
                               Fluttertoast.showToast(msg: "Registration success");
                               Navigator.pop(context);
