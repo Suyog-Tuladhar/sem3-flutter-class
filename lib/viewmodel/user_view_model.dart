@@ -10,7 +10,7 @@ class UserViewModel extends ChangeNotifier {
 
   bool get loading => _loading;
 
-  setLoading(bool value) {
+  void setLoading(bool value) {
     _loading = value;
     notifyListeners();
   }
@@ -19,7 +19,7 @@ class UserViewModel extends ChangeNotifier {
 
   String? get error => _error;
 
-  setError(String? value) {
+  void setError(String? value) {
     _error = value;
     notifyListeners();
   }
@@ -28,7 +28,7 @@ class UserViewModel extends ChangeNotifier {
 
   String? get userId => _userId;
 
-  setUserId(String value) {
+  void setUserId(String value) {
     _userId = value;
     notifyListeners();
   }
@@ -85,6 +85,20 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 
+  Future<bool> forgetPassword(String email) async {
+    setLoading(true);
+    setError(null);
+    try {
+      await _userRepo.forgetPassword(email);
+      return true;
+    } on Exception catch (e) {
+      setError(e.toString());
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
   Future<bool> deleteProfile(String id) async {
     setLoading(true);
     setError(null);
@@ -103,7 +117,7 @@ class UserViewModel extends ChangeNotifier {
     setLoading(true);
     setError(null);
     try {
-      await _userRepo.editProfile(id,model);
+      await _userRepo.editProfile(id, model);
       return true;
     } on Exception catch (e) {
       setError(e.toString());
@@ -113,7 +127,7 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> getUserById(String id) async{
+  Future<void> getUserById(String id) async {
     setLoading(true);
     setError(null);
     try {
@@ -140,4 +154,3 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 }
-

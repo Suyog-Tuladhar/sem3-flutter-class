@@ -1,9 +1,11 @@
+import 'package:ai39b/model/user_model.dart';
+import 'package:ai39b/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:provider/provider.dart';
 
 class RegistrationScreen extends StatefulWidget {
-  final String? name;
-
-  const RegistrationScreen({super.key, this.name});
+  const RegistrationScreen({super.key});
 
   @override
   State<RegistrationScreen> createState() => _RegistrationScreenState();
@@ -15,7 +17,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
-  bool visibility = false;
+  bool visibility = true;
 
   @override
   void dispose() {
@@ -28,20 +30,27 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final vm = context.watch<UserViewModel>();
     return Scaffold(
-      appBar: AppBar(),
+      backgroundColor: Colors.white,
+      appBar: AppBar(backgroundColor: Colors.transparent),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0),
         child: Column(
           children: [
-            const Center(child: Text("Register")),
             const SizedBox(height: 40),
 
-            if (widget.name != null && widget.name!.isNotEmpty)
-              Text(widget.name!),
-
-            const SizedBox(height: 10),
-
+            const Center(
+              child: Text(
+                "Register",
+                style: TextStyle(
+                  fontSize: 24,
+                  color: Colors.blue,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
@@ -49,19 +58,19 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     controller: fNameController,
                     decoration: InputDecoration(
                       hintText: "first name",
+                      filled: true,
+                      fillColor: Colors.blue.shade50,
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
-                          width: 1,
                           color: Colors.transparent,
+                          width: 1,
                         ),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(color: Colors.blue, width: 1),
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(width: 1, color: Colors.blue),
                       ),
-                      filled: true,
-                      fillColor: Colors.grey.shade200,
                     ),
                   ),
                 ),
@@ -70,47 +79,46 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                   child: TextFormField(
                     controller: lNameController,
                     decoration: InputDecoration(
-                      hintText: "last name",
+                      hintText: "lastname",
+                      filled: true,
+                      fillColor: Colors.blue.shade50,
                       enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
                         borderSide: const BorderSide(
-                          width: 1,
                           color: Colors.transparent,
+                          width: 1,
                         ),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(color: Colors.blue, width: 1),
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(width: 1, color: Colors.blue),
                       ),
-                      filled: true,
-                      fillColor: Colors.grey.shade200,
                     ),
                   ),
                 ),
               ],
             ),
-
             const SizedBox(height: 10),
             TextFormField(
               controller: emailController,
               decoration: InputDecoration(
                 hintText: "abc@gmail.com",
+                filled: true,
+                fillColor: Colors.blue.shade50,
                 enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.transparent, width: 1),
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(width: 1, color: Colors.transparent),
                 ),
                 focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.blue, width: 1),
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(width: 1, color: Colors.blue),
                 ),
-                filled: true,
-                fillColor: Colors.grey.shade200,
               ),
             ),
             const SizedBox(height: 20),
             TextFormField(
               controller: passwordController,
-              obscureText: !visibility,
+              obscureText: visibility,
               decoration: InputDecoration(
                 suffixIcon: IconButton(
                   onPressed: () {
@@ -119,63 +127,79 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     });
                   },
                   icon: Icon(
-                    visibility ? Icons.visibility : Icons.visibility_off,
+                    visibility ? Icons.visibility_off : Icons.visibility,
                   ),
                 ),
-                hintText: "*******",
+                hintText: "********",
+                filled: true,
+                fillColor: Colors.blue.shade50,
                 enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.transparent, width: 1),
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(width: 1, color: Colors.transparent),
                 ),
                 focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.blue, width: 1),
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(width: 1, color: Colors.blue),
                 ),
-                filled: true,
-                fillColor: Colors.grey.shade200,
               ),
             ),
             const SizedBox(height: 20),
-            SizedBox(
-              height: 50,
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  foregroundColor: Colors.white,
-                ),
-                onPressed: () async{
-                  final success=await vm.register(
-                    emailController.text,
-                    passwordController.text,
-                  );
-                  if (success){
-                    final model=UserModel(
-                      id: vm.userId! ?? ""?,
-                      firstName: fNameController.text,
-                      lastName: lNameController.text,
-                      email: emailController.text,
-                    );
-                    final response=await vm.addUser(vm.userId ?? "", model);
-                    if (response){
-                      Fluttertoast.showToast(msg: "Registration successful");
-                      Navigator.pop(context);
-                    }else{
-                      Fluttertoast.showToast(msg: vm.error.toString());
-                    }
-                    
-                    )
-                  }
-                },
-                child: const Text("Register"),
-              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: vm.loading
+                  ? const Center(child: CircularProgressIndicator())
+                  : SizedBox(
+                      height: 50,
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () async {
+                          final success = await vm.register(
+                            emailController.text,
+                            passwordController.text,
+                          );
+                          if (!mounted) return;
+                          if (success) {
+                            final model = UserModel(
+                              id: vm.userId ?? "",
+                              firstName: fNameController.text,
+                              lastName: lNameController.text,
+                              email: emailController.text,
+                              contact: "",
+                            );
+                            final response = await vm.addUser(
+                              vm.userId ?? "",
+                              model,
+                            );
+                            if (!mounted) return;
+                            if (response) {
+                              Fluttertoast.showToast(msg: "Registration success");
+                              Navigator.pop(context);
+                            } else {
+                              Fluttertoast.showToast(msg: vm.error.toString());
+                            }
+                          } else {
+                            Fluttertoast.showToast(msg: vm.error.toString());
+                          }
+                        },
+                        child: const Text("Sign up"),
+                      ),
+                    ),
             ),
-
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text("Already have an account? Sign In"),
+            const SizedBox(height: 20),
+            Center(
+              child: TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text("Already have an account? Sign In"),
+              ),
             ),
           ],
         ),
